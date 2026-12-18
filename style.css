@@ -1,0 +1,360 @@
+
+/* RENK DEĞİŞKENLERİ */
+
+:root {
+    --arka-plan: #070b14;
+    --kart: #101a2b;
+    --yazi: #f1f5f9;
+    --ikincil-yazi: #94a3b8;
+    --neon: #00cfff;
+    --kenarlik: #20364c;
+    --buton-yazi: #070b14;
+}
+
+body.light {
+    --arka-plan: #edf5fc;
+    --kart: #ffffff;
+    --yazi: #142235;
+    --ikincil-yazi: #526478;
+    --neon: #007ca8;
+    --kenarlik: #c4d7e5;
+    --buton-yazi: #ffffff;
+}
+
+/* GENEL AYARLAR */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--arka-plan);
+    color: var(--yazi);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* NAVİGASYON */
+
+header {
+    border-bottom: 1px solid var(--kenarlik);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--yazi);
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+h1 span,
+h2 span,
+.logo span {
+    color: var(--neon);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--ikincil-yazi);
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--neon);
+}
+
+#temaButonu {
+    background: var(--kart);
+    border: 1px solid var(--kenarlik);
+    color: var(--neon);
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ANA EKRAN */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 110px 0;
+
+    background-image:
+        linear-gradient(
+            var(--kenarlik) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            var(--kenarlik) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+}
+
+/* HAREKETLİ NEON EFEKTİ */
+
+.neon-isik {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 450px;
+    height: 450px;
+    top: 0;
+    right: 0;
+
+    background: radial-gradient(
+        circle,
+        #00cfff30,
+        transparent 70%
+    );
+
+    animation: neonHareket 8s ease-in-out infinite alternate;
+}
+
+@keyframes neonHareket {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(-160px, 80px) scale(1.2);
+    }
+}
+
+.etiket {
+    color: var(--neon);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 78px);
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+h1 span {
+    text-shadow: 0 0 30px #00cfff35;
+}
+
+.aciklama {
+    color: var(--ikincil-yazi);
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.ana-buton {
+    display: inline-block;
+    background: var(--neon);
+    color: var(--buton-yazi);
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 0 20px #00cfff30;
+    transition: transform 0.3s;
+}
+
+.ana-buton:hover {
+    transform: translateY(-4px);
+}
+
+/* PROJE KARTLARI */
+
+section {
+    padding: 55px 0;
+}
+
+h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 30px;
+}
+
+.proje-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.proje-kart {
+    background: var(--kart);
+    padding: 30px;
+    border: 1px solid var(--kenarlik);
+    border-radius: 15px;
+
+    transition:
+        transform 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.proje-kart:hover {
+    transform: translateY(-8px);
+    border-color: var(--neon);
+    box-shadow: 0 0 30px #00cfff20;
+}
+
+.durum {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--neon);
+    border: 1px solid var(--kenarlik);
+    border-radius: 30px;
+    padding: 7px 12px;
+}
+
+.proje-icon {
+    color: var(--neon);
+    font-size: 38px;
+    margin-top: 25px;
+}
+
+.proje-kart h3 {
+    font-size: 23px;
+}
+
+.proje-kart p {
+    color: var(--ikincil-yazi);
+    line-height: 1.7;
+}
+
+.teknolojiler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.teknolojiler span {
+    border: 1px solid var(--kenarlik);
+    color: var(--ikincil-yazi);
+    font-size: 11px;
+    border-radius: 5px;
+    padding: 6px 10px;
+}
+
+/* İLETİŞİM */
+
+.iletisim-kutu {
+    padding: 45px;
+    border-radius: 18px;
+    background: var(--kart);
+    border: 1px solid var(--kenarlik);
+    text-align: center;
+}
+
+.iletisim-kutu p:not(.etiket) {
+    color: var(--ikincil-yazi);
+    line-height: 1.7;
+}
+
+/* ALT BÖLÜM */
+
+footer {
+    border-top: 1px solid var(--kenarlik);
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--ikincil-yazi);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--neon);
+    outline-offset: 5px;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
+
+    .proje-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .neon-isik {
+        width: 280px;
+        height: 280px;
+    }
+
+    .iletisim-kutu {
+        padding: 25px;
+    }
+}
+
+/* HAREKET AZALTMA TERCİHİ */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
