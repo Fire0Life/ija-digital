@@ -2,7 +2,7 @@
 /* RENK DEĞİŞKENLERİ */
 
 :root {
-    --arka-plan: #070b14;
+    --arka-plan: #000000;
     --kart: #101a2b;
     --yazi: #f1f5f9;
     --ikincil-yazi: #94a3b8;
@@ -12,11 +12,11 @@
 }
 
 body.light {
-    --arka-plan: #edf5fc;
+    --arka-plan: oklab(82.623% 0.02382 0.00749);
     --kart: #ffffff;
     --yazi: #142235;
     --ikincil-yazi: #526478;
-    --neon: #007ca8;
+    --neon: #041920;
     --kenarlik: #c4d7e5;
     --buton-yazi: #ffffff;
 }
