@@ -358,3 +358,31 @@ button:focus-visible {
         transition: none !important;
     }
 }
+/* BELLA CUCINA PORTFOLIO */
+
+.proje-gorsel {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.proje-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #38bdf8;
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.proje-link:hover {
+    background: #7dd3fc;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #38bdf850;
+}
